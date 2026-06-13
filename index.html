@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Buddy — Interview Prep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon"><i class="ti ti-robot"></i></div>
+        <div>
+          <div class="logo-title">QA Buddy</div>
+          <div class="logo-sub">Interview Prep Partner</div>
+        </div>
+      </div>
+      <div class="header-badge">
+        <span class="dot"></span> AI-powered
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-cat="0"><i class="ti ti-layout-grid"></i> All</button>
+      <button class="tab" data-cat="1"><i class="ti ti-chess-queen"></i> Strategy</button>
+      <button class="tab" data-cat="2"><i class="ti ti-robot"></i> Automation</button>
+      <button class="tab" data-cat="3"><i class="ti ti-api"></i> API</button>
+      <button class="tab" data-cat="4"><i class="ti ti-settings-2"></i> Framework</button>
+      <button class="tab" data-cat="5"><i class="ti ti-git-branch"></i> CI/CD</button>
+      <button class="tab" data-cat="6"><i class="ti ti-users"></i> Behavioral</button>
+      <button class="tab" data-cat="7"><i class="ti ti-message-question"></i> Ask anything</button>
+    </nav>
+
+    <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+
+    <!-- Quiz Section -->
+    <section id="quiz-section">
+      <div class="card question-card">
+        <div class="q-meta" id="q-meta"></div>
+        <div class="q-text" id="q-text"></div>
+
+        <div class="hint-box" id="hint-box" style="display:none">
+          <i class="ti ti-bulb"></i>
+          <span id="hint-text"></span>
+        </div>
+
+        <textarea class="answer-area" id="answer-area" placeholder="Type your answer here, then click 'Get AI feedback'…"></textarea>
+
+        <div class="btn-row">
+          <button class="btn" id="btn-hint"><i class="ti ti-bulb"></i> Hint</button>
+          <button class="btn btn-primary" id="btn-feedback"><i class="ti ti-sparkles"></i> Get AI feedback</button>
+          <button class="btn" id="btn-model"><i class="ti ti-eye"></i> Model answer</button>
+        </div>
+
+        <div class="ai-box" id="ai-response" style="display:none"></div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn" id="btn-prev"><i class="ti ti-arrow-left"></i> Previous</button>
+        <span class="q-counter" id="q-counter"></span>
+        <button class="btn" id="btn-next">Next <i class="ti ti-arrow-right"></i></button>
+        <button class="btn" id="btn-random"><i class="ti ti-dice"></i> Random</button>
+      </div>
+    </section>
+
+    <!-- Ask Anything Section -->
+    <section id="ask-section" style="display:none">
+      <div class="card ask-card">
+        <p class="ask-intro">Ask any QA question — concepts, tools, patterns, interview tips — and get an expert answer.</p>
+        <div class="ask-row">
+          <input type="text" class="ask-input" id="ask-input" placeholder="e.g. What is the difference between smoke and sanity testing?" />
+          <button class="btn btn-primary" id="btn-ask"><i class="ti ti-send"></i> Ask</button>
+        </div>
+        <div class="ai-box" id="ask-response" style="display:none"></div>
+      </div>
+
+      <div class="quick-chips">
+        <div class="chips-label">Quick questions</div>
+        <div class="chips">
+          <button class="chip">What is shift-left testing?</button>
+          <button class="chip">Explain contract testing with Pact</button>
+          <button class="chip">What are DORA metrics?</button>
+          <button class="chip">Difference between stub and mock</button>
+          <button class="chip">How to handle flaky tests in CI?</button>
+          <button class="chip">What is the testing pyramid?</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
